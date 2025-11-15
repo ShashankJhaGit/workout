@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4-Month Lean Bulk Plan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .tab-button.active {
+            @apply bg-indigo-600 text-white shadow-lg;
+        }
+        .table-header {
+            background-color: #4f46e5;
+            color: white;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="max-w-4xl mx-auto bg-white shadow-2xl rounded-xl p-6">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">💪 Lean Bulk Training Plan</h1>
+        <p class="text-sm text-indigo-600 mb-6">Home Gym Edition: Maximize intensity with your 60lb Barbell, 25lb/20lb DBs, and Cable Machine.</p>
+        
+        <!-- Weekly Schedule Table -->
+        <div class="mb-10">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">📅 Weekly Schedule Overview</h2>
+            <div class="overflow-x-auto rounded-lg shadow-md">
+                <table id="schedule-table" class="min-w-full divide-y divide-gray-200">
+                    <thead class="table-header">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider rounded-tl-lg">Day</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Focus</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider rounded-tr-lg">Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <!-- Data will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Workout Details Tab Navigation -->
+        <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">🏋️ Daily Workout Details</h2>
+        <div class="flex flex-wrap gap-2 mb-6">
+            <button class="tab-button active transition-all duration-200 px-4 py-2 text-sm font-medium rounded-full" data-day="Day 1">Day 1: Chest & Biceps</button>
+            <button class="tab-button transition-all duration-200 px-4 py-2 text-sm font-medium text-indigo-600 border border-indigo-200 rounded-full hover:bg-indigo-100" data-day="Day 2">Day 2: Lower Body (Uni)</button>
+            <button class="tab-button transition-all duration-200 px-4 py-2 text-sm font-medium text-indigo-600 border border-indigo-200 rounded-full hover:bg-indigo-100" data-day="Day 4">Day 4: Back & Triceps</button>
+            <button class="tab-button transition-all duration-200 px-4 py-2 text-sm font-medium text-indigo-600 border border-indigo-200 rounded-full hover:bg-indigo-100" data-day="Day 5">Day 5: Lower Body (Iso)</button>
+            <button class="tab-button transition-all duration-200 px-4 py-2 text-sm font-medium text-indigo-600 border border-indigo-200 rounded-full hover:bg-indigo-100" data-day="Day 6">Day 6: Power</button>
+        </div>
+
+        <!-- Workout Details Table Container -->
+        <div id="workout-details-container">
+            <!-- Tables will be dynamically inserted here -->
+        </div>
+
+    </div>
+
+    <script>
+        const scheduleData = [
+            { day: "Day 1", focus: "Chest, Shoulders (Push), & Biceps", notes: "Combines pushing muscles (Chest/Shoulders) with Biceps (Pull)." },
+            { day: "Day 2", focus: "Lower Body - Unilateral Strength", notes: "Mandatory single-leg exercises to maximize load on each leg." },
+            { day: "Day 3", focus: "REST or Track Practice", notes: "Complete rest or dedicated high-intensity track workout (sprints/speed work)." },
+            { day: "Day 4", focus: "Back, Shoulders (Pull), & Triceps", notes: "Combines pulling muscles (Back/Rear Delts) with Triceps (Push)." },
+            { day: "Day 5", focus: "Lower Body - Isolation/Posterior Chain", notes: "Focus on hamstrings, glutes, and core stability using cables." },
+            { day: "Day 6", focus: "Full Body/Explosive Power", notes: "Use the 60lb barbell for full-body dynamic movements." },
+            { day: "Day 7", focus: "REST", notes: "Full recovery (Mandatory)." },
+        ];
+
+        const workoutData = {
+            "Day 1": [
+                { exercise: "Dumbbell Bench Press", sets: 3, reps: "10-12", focus: "2x25lb DBs. Deep stretch and slow 3-second negative." },
+                { exercise: "Cable Crossover (Low to High)", sets: 3, reps: "12-15", focus: "Single Handle. Constant tension on the upper chest. Squeeze hard." },
+                { exercise: "Seated Dumbbell Overhead Press", sets: 3, reps: "10-12", focus: "2x20lb DBs. Control the weight." },
+                { exercise: "Dumbbell Lateral Raises", sets: 3, reps: "15-20", focus: "20lb DBs. High volume, maintain tension (don't swing)." },
+                { exercise: "Dumbbell Bicep Curls (Supinated)", sets: 3, reps: "12-15", focus: "2x20lb DBs. Rotate wrists up for a peak contraction." },
+                { exercise: "Dumbbell Hammer Curls", sets: 3, reps: "10-12", focus: "2x20lb DBs. Focus on the biceps and forearm muscle." },
+                { exercise: "Ab Exercise: Cable Crunch", sets: 3, reps: "15-20", focus: "Rope Attachment. Drive your elbows down to contract the core." },
+            ],
+            "Day 2": [
+                { exercise: "Dumbbell Split Squat (RFESS)", sets: 3, reps: "10-12 (per leg)", focus: "2x25lb DBs. Go deep for glute and quad activation." },
+                { exercise: "Dumbbell Romanian Deadlift (RDL)", sets: 3, reps: "12-15", focus: "2x25lb DBs. Focus on hamstring stretch on the way down." },
+                { exercise: "Dumbbell Goblet Squat", sets: 3, reps: "15-20", focus: "One 25lb DB. Focus on perfect, deep squat form. High volume." },
+                { exercise: "Dumbbell Calf Raises (Weighted)", sets: 3, reps: "15-20", focus: "Hold a 25lb DB. Stand on a block/step for maximum stretch." },
+                { exercise: "Ab Exercise: Hanging Leg Raise", sets: 3, reps: "10-15", focus: "Focus on slow, controlled raising and lowering." },
+            ],
+            "Day 4": [
+                { exercise: "Dumbbell Single-Arm Row", sets: 3, reps: "10-12 (per arm)", focus: "One 25lb DB. Pull your elbow back and squeeze your entire back." },
+                { exercise: "Cable Lat Pullover (Rope/Handle)", sets: 3, reps: "12-15", focus: "Rope/Handle. Keep arms straight and pull with your lats." },
+                { exercise: "Cable Face Pulls", sets: 3, reps: "15-20", focus: "Rope Attachment. Essential for shoulder health (rear delts)." },
+                { exercise: "Cable Rope Tricep Pushdown", sets: 3, reps: "12-15", focus: "Rope Attachment. Pull the rope apart at the bottom for an intense squeeze." },
+                { exercise: "Dumbbell Overhead Tricep Extension", sets: 3, reps: "10-12", focus: "One 25lb DB. Use both hands and focus on stretching the tricep long." },
+                { exercise: "Ab Exercise: Reverse Crunches", sets: 3, reps: "15-20", focus: "Focus on engaging the lower abs." },
+            ],
+            "Day 5": [
+                { exercise: "Single-Leg Cable RDL", sets: 3, reps: "12-15 (per leg)", focus: "Single Handle. Focus on balance and hamstring activation." },
+                { exercise: "Cable Pull-Through", sets: 3, reps: "15-20", focus: "Rope Attachment. Excellent hip hinge and glute builder." },
+                { exercise: "Cable Glute Kickback", sets: 3, reps: "15-20 (per leg)", focus: "Single Handle. Great for isolating glutes (key for explosive running)." },
+                { exercise: "Ab Exercise: Pallof Press", sets: 3, reps: "10-12 (per side)", focus: "Single Handle. Anti-rotation core movement." },
+            ],
+            "Day 6": [
+                { exercise: "Barbell Clean & Press", sets: 4, reps: "5-8", focus: "60lb Barbell. Focus on explosiveness from the floor to overhead." },
+                { exercise: "Barbell Glute Bridge (Weighted)", sets: 3, reps: "15-20", focus: "60lb Barbell. Drive hips up using glutes. Hold the peak contraction." },
+                { exercise: "Dumbbell Pullover", sets: 3, reps: "10-12", focus: "One 25lb DB. Excellent for chest expansion and lat length. Deep stretch." },
+                { exercise: "Dumbbell Chest Fly", sets: 3, reps: "12-15", focus: "2x20lb DBs. Maximize the stretch across the chest." },
+                { exercise: "Weighted Step-ups", sets: 3, reps: "10-12 (per leg)", focus: "2x20lb DBs. Use a box or bench. Push through the heel." },
+            ],
+        };
+
+        function renderSchedule() {
+            const tbody = document.querySelector('#schedule-table tbody');
+            tbody.innerHTML = '';
+            scheduleData.forEach((item, index) => {
+                const row = document.createElement('tr');
+                row.className = index % 2 === 0 ? 'bg-gray-50' : 'bg-white';
+                
+                const dayCell = document.createElement('td');
+                dayCell.className = 'px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900';
+                dayCell.textContent = item.day;
+
+                const focusCell = document.createElement('td');
+                focusCell.className = 'px-6 py-4 text-sm text-gray-700';
+                focusCell.textContent = item.focus;
+
+                const notesCell = document.createElement('td');
+                notesCell.className = 'px-6 py-4 text-sm text-gray-500';
+                notesCell.textContent = item.notes;
+
+                row.appendChild(dayCell);
+                row.appendChild(focusCell);
+                row.appendChild(notesCell);
+                tbody.appendChild(row);
+            });
+        }
+
+        function renderWorkoutTable(dayKey) {
+            const exercises = workoutData[dayKey];
+            const container = document.getElementById('workout-details-container');
+            container.innerHTML = '';
+
+            const title = document.createElement('h3');
+            title.className = 'text-lg font-bold text-gray-900 mb-4';
+            title.textContent = `${dayKey}: ${scheduleData.find(d => d.day === dayKey).focus}`;
+            container.appendChild(title);
+
+            const tableWrapper = document.createElement('div');
+            tableWrapper.className = 'overflow-x-auto rounded-lg shadow-md';
+            
+            const table = document.createElement('table');
+            table.className = 'min-w-full divide-y divide-gray-200';
+            
+            table.innerHTML = `
+                <thead class="table-header">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider rounded-tl-lg">Exercise</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Sets</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Reps</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider rounded-tr-lg">Focus / Equipment</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    ${exercises.map((item, index) => `
+                        <tr class="${index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${item.exercise}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">${item.sets}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">${item.reps}</td>
+                            <td class="px-6 py-4 text-sm text-gray-500">${item.focus}</td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            `;
+            tableWrapper.appendChild(table);
+            container.appendChild(tableWrapper);
+        }
+
+        function handleTabClick(event) {
+            const day = event.target.dataset.day;
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active', 'bg-indigo-600', 'text-white', 'shadow-lg');
+                btn.classList.add('text-indigo-600', 'border', 'border-indigo-200', 'hover:bg-indigo-100');
+            });
+
+            event.target.classList.add('active', 'bg-indigo-600', 'text-white', 'shadow-lg');
+            event.target.classList.remove('text-indigo-600', 'border', 'border-indigo-200', 'hover:bg-indigo-100');
+            
+            renderWorkoutTable(day);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSchedule();
+            
+            // Set up event listeners for tabs
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.addEventListener('click', handleTabClick);
+            });
+
+            // Render the default Day 1 tab
+            renderWorkoutTable('Day 1');
+        });
+    </script>
+</body>
+</html>
